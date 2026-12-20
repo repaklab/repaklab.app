@@ -1,0 +1,178 @@
+/* repaklab.app: the app's "Darkroom" look (crates/repak-lab-gui/ui/theme.slint in the main repo). */
+
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+:root {
+  --canvas: #121110;
+  --film-base: #0b0908;
+  --sprocket: #3b3128;
+  --background: #17130f;
+  --panel: #1b1612;
+  --raised: #231d17;
+  --raised-hover: #2a231c;
+  --border: #3a3027;
+  --divider: #2e261e;
+  --text: #eee3d4;
+  --text-secondary: #a8998a;
+  --text-label: #cbbca9;
+  --text-disabled: #64584c;
+  --caption: #b98a4a;
+  --text-on-accent: #1a1208;
+  --accent: #f0a640;
+  --accent-hover: #ffb75a;
+  --accent-subtle: #3a2e20;
+  --success: #7fae6e;
+  --focus: #ffc06a;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+code { font: 0.9em var(--mono); color: var(--text-label); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap.narrow { max-width: 760px; }
+
+/* ---- header ---- */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(23, 19, 15, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+.bar-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.wordmark { font: 600 15px var(--mono); letter-spacing: 3px; color: var(--text); }
+.wordmark span { color: var(--accent); margin-left: 6px; }
+.wordmark.small { font-size: 13px; }
+nav { display: flex; gap: 24px; }
+nav a { font: 500 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); }
+nav a:hover { color: var(--text); }
+
+/* ---- type ---- */
+.caption { font: 500 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--caption); margin: 0 0 12px; }
+h1 { font-weight: 600; font-size: clamp(34px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; }
+h2 { font-weight: 600; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.15; margin: 0 0 32px; }
+h3 { font-weight: 600; font-size: 17px; margin: 0 0 8px; }
+.lede { font-size: 19px; color: var(--text-label); max-width: 620px; margin: 0 0 32px; }
+.lede.small { font-size: 17px; margin-top: -16px; }
+.note { color: var(--text-secondary); font-size: 15px; margin-top: 24px; }
+
+/* ---- buttons ---- */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 11px 22px; border-radius: 4px;
+  font: 500 13px var(--mono); letter-spacing: 1px; text-transform: uppercase;
+  background: var(--raised); color: var(--text); border: 1px solid var(--border);
+}
+.btn:hover { background: var(--raised-hover); color: var(--text); }
+.btn.primary { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.disabled { color: var(--text-disabled); background: transparent; cursor: default; }
+
+/* ---- hero ---- */
+.hero { padding: 96px 0 0; overflow: hidden; }
+
+/* A strip of colour negative running across the page: frames in orange mask, sprockets top and bottom. */
+.reel { margin-top: 80px; background: var(--film-base); padding: 18px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+.strip {
+  display: flex; gap: 14px; padding: 22px 0; width: max-content;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--sprocket) 9px 19px, transparent 19px 28px) top / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--sprocket) 9px 19px, transparent 19px 28px) bottom / 100% 12px no-repeat,
+    #c9763a;
+  animation: drift 60s linear infinite;
+}
+/* 3:2 frames; portrait shots are cropped to their middle. The 14 px gap is the frame line, so the loop's
+   -50% step lands exactly one set of six further on. */
+.frame { position: relative; margin: 0; width: 240px; height: 160px; flex: none; border-radius: 2px; overflow: hidden; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.strip { padding-right: 14px; }
+/* Hover: the reel stops and the frame shows its credit. */
+.strip:hover { animation-play-state: paused; }
+.frame figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 8px 10px;
+  background: rgba(11, 9, 8, 0.86); color: var(--text-label);
+  font: 400 11px/1.4 var(--sans);
+  opacity: 0; transform: translateY(6px); transition: opacity 0.15s, transform 0.15s;
+}
+.frame figcaption a { color: var(--accent); }
+.frame figcaption span { display: block; margin-top: 3px; font: 400 10px/1.4 var(--mono); color: var(--text-secondary); }
+.frame:hover figcaption { opacity: 1; transform: none; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .strip { animation: none; } }
+
+/* ---- sections ---- */
+.section { padding: 96px 0; }
+.section.alt { background: var(--panel); border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card { background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+.card p { margin: 0; color: var(--text-secondary); font-size: 15px; }
+.card.dl { display: flex; flex-direction: column; gap: 4px; }
+.card.dl .btn { margin-top: 16px; align-self: flex-start; }
+
+/* ---- screenshots ---- */
+.shot { margin: 0; }
+.shot img, .shot video {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.shot figcaption { margin-top: 12px; color: var(--text-secondary); font-size: 15px; }
+.shot figcaption b { color: var(--text); font-weight: 500; }
+.shot figcaption .note-small { display: block; margin-top: 6px; font: 400 12px/1.5 var(--mono); color: var(--text-disabled); }
+.shot.main { margin-bottom: 48px; }
+.shot.main figcaption { text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 40px 24px; }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
+
+/* ---- example frame ---- */
+.example { margin: 0; }
+.example img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.example figcaption { margin-top: 14px; font: 400 13px/1.5 var(--mono); color: var(--text-secondary); }
+.example figcaption a { margin-left: 12px; white-space: nowrap; }
+
+/* ---- support table ---- */
+.support { width: 100%; border-collapse: collapse; }
+.support th { text-align: left; font: 500 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--caption); padding: 0 16px 12px 0; border-bottom: 1px solid var(--border); }
+.support td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: top; }
+.support td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+.chip { display: inline-block; font: 500 11px var(--mono); letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-right: 8px; }
+.chip.ok { background: #24301f; color: var(--success); }
+.chip.plan { background: var(--accent-subtle); color: var(--accent); }
+
+/* ---- FAQ ---- */
+details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 500; font-size: 17px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--mono); color: var(--accent); display: inline-block; width: 24px; }
+details[open] summary::before { content: "\2212"; }
+details p { color: var(--text-secondary); margin: 12px 0 0 24px; }
+
+/* ---- footer ---- */
+.foot { padding: 48px 0 64px; color: var(--text-secondary); font-size: 14px; }
+.foot .fine { color: var(--text-disabled); font-size: 13px; max-width: 760px; }
+
+@media (max-width: 640px) {
+  nav { gap: 14px; }
+  nav a { font-size: 11px; letter-spacing: 1px; }
+  .hero { padding-top: 64px; }
+  .section { padding: 64px 0; }
+  .support td:first-child { white-space: normal; }
+}

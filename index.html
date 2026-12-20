@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repak Lab: a modern driver and scanning app for Pakon film scanners</title>
+<meta name="description" content="Repak Lab is a free, open-source driver and scanning app for Kodak Pakon F-135 film scanners on Windows, macOS and Linux. No Windows XP, no Kodak software.">
+<meta property="og:title" content="Repak Lab">
+<meta property="og:description" content="Your Pakon scanner, on a modern computer. Free and open source, for Windows, macOS and Linux.">
+<meta property="og:url" content="https://repaklab.app/">
+<meta name="theme-color" content="#17130f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="wordmark" href="#top">REPAK<span>LAB</span></a>
+    <nav>
+      <a href="#tour">Tour</a>
+      <a href="#features">Features</a>
+      <a href="#scanners">Scanners</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="caption">Open source &middot; Windows &middot; macOS &middot; Linux</p>
+      <h1>Your Pakon scanner,<br>on a modern computer.</h1>
+      <p class="lede">Repak Lab is a free driver and scanning app for Kodak Pakon F-135 film scanners.
+        It doesn't need Windows&nbsp;XP, a virtual machine or any Kodak software. Plug in the scanner,
+        feed a roll and get frames back.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">Download</a>
+        <a class="btn" href="#features">What it does</a>
+      </div>
+    </div>
+
+    <div class="reel" aria-hidden="true">
+      <!-- Six frames scanned on Pakon F-135s, set twice so the loop joins seamlessly. Hovering pauses the reel
+           and shows each frame's credit; the footer carries the same credits for everyone else. -->
+      <div class="strip">
+        <figure class="frame"><img src="assets/reel/wreck.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/fungi.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/lake.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/woods.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/cat.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/gardens.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/wreck.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/fungi.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/lake.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/woods.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/cat.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/gardens.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour" class="section">
+    <div class="wrap">
+      <p class="caption">See it</p>
+      <h2>A darkroom for your scanner</h2>
+
+      <figure class="shot main">
+        <img src="assets/shots/roll.webp" width="1440" height="900" loading="lazy"
+             alt="Repak Lab's roll screen: a frame of a photographer crouching on a boardwalk, with the film reel below and adjustment sliders on the right.">
+        <figcaption>Every frame of the roll, found and colour-balanced automatically, with the film reel underneath.</figcaption>
+      </figure>
+
+      <div class="shots">
+        <!-- The app's simulator replaying a stored roll's raw scan data (2000 lines/s, a real Base 16 scan is ~400),
+             recorded and played back at 2x: about 10x real speed overall. The roll's path in the Roll panel is
+             painted over (it held a user name). -->
+        <figure class="shot">
+          <video src="assets/shots/scan.mp4" poster="assets/shots/scan.webp" width="1280" height="798"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="The scan screen during a scan: the film strip appears live, the film's DX code is read as Kodak Portra 160, and the finished roll opens."></video>
+          <figcaption><b>Watch it scan.</b> The strip appears as the film goes through, and the film stock is read from its edge code.
+            <span class="note-small">Simulated playback of a real roll's raw scan data, shown at about 10&times; real speed.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/shots/sheet.webp" width="1440" height="900" loading="lazy"
+               alt="The contact sheet: rows of frames from the roll, with one selected.">
+          <figcaption><b>Contact sheet.</b> The whole roll at a glance: pick, reorder and leave out frames.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/shots/rotate.webp" width="1440" height="900" loading="lazy"
+               alt="A portrait frame of a corrugated iron fence with a Beware Savage Dog sign, turned upright.">
+          <figcaption><b>Turn and adjust.</b> Rotate sideways shots, set frames by hand, and fine-tune the colour of one frame or the whole roll.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/shots/export.webp" width="1440" height="900" loading="lazy"
+               alt="The export dialog with JPEG and print-ready pages chosen, showing an A4 index sheet preview.">
+          <figcaption><b>Export &amp; print.</b> JPEG, TIFF or PNG, plus print-ready pages and index sheets.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="example" class="section alt">
+    <div class="wrap">
+      <p class="caption">Straight out of Repak Lab</p>
+      <h2>From the scanner, untouched</h2>
+      <figure class="example">
+        <a href="assets/shots/frame16-full.jpg">
+          <img src="assets/shots/frame16.webp" width="1800" height="1200" loading="lazy"
+               alt="A photographer in a cap and denim crouches on a winding concrete path through alpine scrub, aiming a film camera.">
+        </a>
+        <figcaption>Kodak Portra 160 on a Pakon F-135 Plus, Base 16 (3000&nbsp;&times;&nbsp;2000), Pakon-style colour, no adjustments.
+          <a href="assets/shots/frame16-full.jpg">Full-size JPEG</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <p class="caption">Features</p>
+      <h2>Everything from feed to finished files</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Runs on today's machines</h3>
+          <p>Windows 10/11, macOS and Linux. Install the app, plug in the scanner and start scanning. There's no separate driver to hunt down.</p>
+        </article>
+        <article class="card">
+          <h3>No Kodak software needed</h3>
+          <p>Everything the scanner needs comes with the app: no install disc, no old Windows PC. Your scanner itself is left exactly as it was.</p>
+        </article>
+        <article class="card">
+          <h3>Full-roll scanning</h3>
+          <p>Calibration, then Base&nbsp;16, Base&nbsp;8 and Base&nbsp;4 scans with the infrared channel. Feed a whole roll or a set of cut strips into one roll file.</p>
+        </article>
+        <article class="card">
+          <h3>Dust &amp; scratch removal</h3>
+          <p>Dust and scratches are found with an infrared pass and cleaned up automatically on colour-negative film, as the original Pakon software did.</p>
+        </article>
+        <article class="card">
+          <h3>Pakon-style colour</h3>
+          <p>Colour-negative rendering with roll-wide scene balance, the look Pakon scans are known for, plus brightness, contrast, colour, highlights and shadows, and a neutral picker.</p>
+        </article>
+        <article class="card">
+          <h3>DX codes &amp; frame numbers</h3>
+          <p>Reads the film's DX edge code to name the stock and number the frames, even when the roll was fed backwards.</p>
+        </article>
+        <article class="card">
+          <h3>Frame finding</h3>
+          <p>Finds frames automatically for full-frame, half-frame and panoramic formats. You can adjust any frame box by hand.</p>
+        </article>
+        <article class="card">
+          <h3>The raw scan, kept</h3>
+          <p>Each roll is saved as one <code>.fx35</code> file with the untouched scan inside, so you can come back and re-edit it any time without rescanning the film.</p>
+        </article>
+        <article class="card">
+          <h3>Export &amp; print</h3>
+          <p>JPEG, 16-bit TIFF or PNG with your own file-name patterns, optional automatic export of each roll, and print-ready pages: single prints, cut-mark grids and index sheets.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scanners" class="section alt">
+    <div class="wrap">
+      <p class="caption">Scanners</p>
+      <h2>What it works with</h2>
+
+      <table class="support">
+        <thead><tr><th>Scanner</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Kodak Pakon F-135 Plus</td><td><span class="chip ok">Supported</span> Developed and tested on this model.</td></tr>
+          <tr><td>Kodak Pakon F-135</td><td><span class="chip plan">Planned</span> Same family; not yet tested.</td></tr>
+          <tr><td>Kodak Pakon F-235 / F-335</td><td><span class="chip plan">Planned</span> Same protocol family; no test hardware yet.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="note">Still to come: Pakon-style rendering for slide and black-and-white film (they scan now with a plain rendering), and noise reduction.</p>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="wrap">
+      <p class="caption">Download</p>
+      <h2>Builds are coming soon</h2>
+      <p class="lede small">The first public release is being prepared. Downloads will appear here.</p>
+
+      <div class="grid three">
+        <div class="card dl"><h3>Windows</h3><p>Windows 10 / 11, 64-bit</p><span class="btn disabled">Coming soon</span></div>
+        <div class="card dl"><h3>macOS</h3><p>Apple silicon &amp; Intel</p><span class="btn disabled">Coming soon</span></div>
+        <div class="card dl"><h3>Linux</h3><p>x86-64</p><span class="btn disabled">Coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section alt">
+    <div class="wrap narrow">
+      <p class="caption">FAQ</p>
+      <h2>Questions</h2>
+
+      <details>
+        <summary>Do I need the original Kodak / Pakon software?</summary>
+        <p>No. Repak Lab includes everything it needs to run the scanner and process your film. You don't need the original install disc or a Windows XP machine.</p>
+      </details>
+      <details>
+        <summary>Is it safe for my scanner?</summary>
+        <p>Yes. Repak Lab starts the scanner up the same way the original software did, and nothing on the scanner is changed permanently: switch it off and it's exactly as it was. Every scan turns the lamp off and stops the motor when it ends, even if you stop it early.</p>
+      </details>
+      <details>
+        <summary>What do I get out of a scan?</summary>
+        <p>A roll file (<code>.fx35</code>) with the untouched raw scan, plus the frames you export from it: JPEG, 16-bit TIFF or PNG, and print-ready pages if you want them.</p>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. Repak Lab is open source under the MIT or Apache-2.0 licence, whichever you prefer.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><span class="wordmark small">REPAK<span>LAB</span></span> &middot; Open source under MIT OR Apache-2.0.</p>
+    <p class="fine">Repak Lab is an independent project, not affiliated with or endorsed by Eastman Kodak Company.
+      Kodak and Pakon are trademarks of their respective owners and are used here only to name the scanners this software works with.
+      Set in IBM Plex (SIL Open Font License).</p>
+    <p class="fine">Film-strip photos, scanned on Pakon F-135 scanners but not with Repak Lab (our own scans are coming soon), cropped to fit:
+      <a href="https://www.flickr.com/photos/8557354@N06/14847769581">campingAA014</a>,
+      <a href="https://www.flickr.com/photos/8557354@N06/14664147070">campingAA015</a>,
+      <a href="https://www.flickr.com/photos/8557354@N06/14870713663">campingAA019</a> and
+      <a href="https://www.flickr.com/photos/8557354@N06/14870715183">campingAA011</a> by christisinger;
+      <a href="https://www.flickr.com/photos/20111657@N00/24245250331">Public gardens</a> by mcasagra
+      (all <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>);
+      <a href="https://www.flickr.com/photos/68474098@N07/21169269228">Lucky-the-wonder-cat</a> by rpavich
+      (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).</p>
+  </div>
+</footer>
+
+</body>
+</html>
