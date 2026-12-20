@@ -125,7 +125,10 @@ h3 { font-weight: 600; font-size: 17px; margin: 0 0 8px; }
 .card { background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
 .card p { margin: 0; color: var(--text-secondary); font-size: 15px; }
 .card.dl { display: flex; flex-direction: column; gap: 4px; }
-.card.dl .btn { margin-top: 16px; align-self: flex-start; }
+.card.dl .btn { margin-top: 16px; margin-bottom: 8px; align-self: flex-start; }
+.card.dl .note { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-secondary); }
+.card.dl .note b { color: var(--text); font-weight: 500; }
+.card.dl .note code { font: 400 12px var(--mono); color: var(--text); }
 
 /* ---- screenshots ---- */
 .shot { margin: 0; }

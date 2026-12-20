@@ -189,9 +189,23 @@
       <p class="lede small">The first public release is being prepared. Downloads will appear here.</p>
 
       <div class="grid three">
-        <div class="card dl"><h3>Windows</h3><p>Windows 10 / 11, 64-bit</p><span class="btn disabled">Coming soon</span></div>
-        <div class="card dl"><h3>macOS</h3><p>Apple silicon &amp; Intel</p><span class="btn disabled">Coming soon</span></div>
-        <div class="card dl"><h3>Linux</h3><p>x86-64</p><span class="btn disabled">Coming soon</span></div>
+        <div class="card dl">
+          <h3>Windows</h3><p>Windows 10 / 11, x64 and ARM</p>
+          <span class="btn disabled">Coming soon</span>
+          <p class="note">The installer also sets up the scanner's USB driver, so there's nothing else to install.</p>
+          <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <code>SHA256SUMS.txt</code> on the release page.</p>
+        </div>
+        <div class="card dl">
+          <h3>macOS</h3><p>macOS 11 or newer, Apple silicon &amp; Intel</p>
+          <span class="btn disabled">Coming soon</span>
+          <p class="note">Open the .dmg and drag Repak Lab to Applications. No driver needed.</p>
+          <p class="note"><b>About the warning.</b> We don't pay Apple's yearly developer fee either, so the first time you open the app macOS says it can't verify it. Click <b>Done</b>, open <b>System Settings &rsaquo; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</p>
+        </div>
+        <div class="card dl">
+          <h3>Linux</h3><p>x86-64, and ARM64 for Raspberry Pi 4 / 5</p>
+          <span class="btn disabled">Coming soon</span>
+          <p class="note">A portable folder: unpack it anywhere. Run <code>sudo ./install-udev.sh</code> once so your account can reach the scanner, then start <code>./repak-lab</code>.</p>
+        </div>
       </div>
     </div>
   </section>
