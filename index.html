@@ -49,6 +49,8 @@
       "isAccessibleForFree": true,
       "license": "https://opensource.org/licenses/MIT",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "softwareVersion": "0.1.0",
+      "downloadUrl": "https://github.com/repaklab/repaklab/releases/tag/v0.1.0",
       "sameAs": ["https://github.com/repaklab/repaklab"]
     },
     {
@@ -275,24 +277,28 @@
     <div class="wrap">
       <p class="caption">Download</p>
       <h2>Download</h2>
-      <p class="lede small">The first release is nearly ready. The download links will go here.</p>
+      <p class="lede small">Version 0.1.0, the first release, tested with an F135+.
+        <a href="https://github.com/repaklab/repaklab/releases/tag/v0.1.0">Release notes and checksums</a></p>
 
       <div class="grid three">
         <div class="card dl">
           <h3>Windows</h3><p>Windows 10 / 11, x64 and ARM</p>
-          <span class="btn disabled">Coming soon</span>
+          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-Setup.exe">Download installer</a>
           <p class="note">The installer sets up the scanner's USB driver too, so there's nothing else to install.</p>
-          <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <code>SHA256SUMS.txt</code> on the release page.</p>
+          <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <a href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
         </div>
         <div class="card dl">
           <h3>macOS</h3><p>macOS 11 or newer, Apple silicon &amp; Intel</p>
-          <span class="btn disabled">Coming soon</span>
+          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-macOS.dmg">Download .dmg</a>
           <p class="note">Open the .dmg and drag Repak Lab to Applications. No driver needed.</p>
           <p class="note"><b>About the warning.</b> We don't pay Apple's yearly developer fee either, so the first time you open the app macOS says it can't verify it. Click <b>Done</b>, open <b>System Settings &rsaquo; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</p>
         </div>
         <div class="card dl">
           <h3>Linux</h3><p>x86-64, and ARM64 for Raspberry Pi 4 / 5</p>
-          <span class="btn disabled">Coming soon</span>
+          <div class="btn-row">
+            <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-linux-x86_64.tar.gz">x86-64</a>
+            <a class="btn" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-linux-aarch64.tar.gz">ARM64</a>
+          </div>
           <p class="note">A portable folder: unpack it anywhere. Run <code>sudo ./install-udev.sh</code> once so your account can reach the scanner, then start <code>./repak-lab</code>.</p>
           <p class="note"><b>About the sudo.</b> If running a script as root makes you uneasy, good instinct. It's under 30 lines and only copies one udev rule for Pakon scanners into <code>/etc/udev/rules.d</code>, then reloads udev. Read the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/install-udev.sh">script</a> and the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/70-repak-lab.rules">rule</a> on GitHub first if you like, or copy the rule in by hand. <code>sudo ./install-udev.sh --remove</code> takes it out again.</p>
         </div>
