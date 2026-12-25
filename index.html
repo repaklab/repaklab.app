@@ -294,6 +294,7 @@
           <h3>Linux</h3><p>x86-64, and ARM64 for Raspberry Pi 4 / 5</p>
           <span class="btn disabled">Coming soon</span>
           <p class="note">A portable folder: unpack it anywhere. Run <code>sudo ./install-udev.sh</code> once so your account can reach the scanner, then start <code>./repak-lab</code>.</p>
+          <p class="note"><b>About the sudo.</b> If running a script as root makes you uneasy, good instinct. It's under 30 lines and only copies one udev rule for Pakon scanners into <code>/etc/udev/rules.d</code>, then reloads udev. Read the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/install-udev.sh">script</a> and the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/70-repak-lab.rules">rule</a> on GitHub first if you like, or copy the rule in by hand. <code>sudo ./install-udev.sh --remove</code> takes it out again.</p>
         </div>
       </div>
     </div>
