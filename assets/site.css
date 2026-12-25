@@ -175,6 +175,10 @@ details p { color: var(--text-secondary); margin: 12px 0 0 24px; }
 /* ---- footer ---- */
 .foot { padding: 48px 0 64px; color: var(--text-secondary); font-size: 14px; }
 .foot .fine { color: var(--text-disabled); font-size: 13px; max-width: 760px; }
+.foot .made { text-align: center; margin-top: 32px; }
+.foot .made a { color: var(--text-secondary); }
+.foot .made a:hover { color: var(--text); }
+.foot .made .heart { color: var(--accent); }
 
 @media (max-width: 640px) {
   nav { gap: 14px; }
