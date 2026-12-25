@@ -3,14 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Repak Lab: a modern driver and scanning app for Pakon film scanners</title>
-<meta name="description" content="Repak Lab is a free, open-source driver and scanning app for Kodak Pakon F-135 film scanners on Windows, macOS and Linux. No Windows XP, no Kodak software.">
-<meta property="og:title" content="Repak Lab">
-<meta property="og:description" content="Your Pakon scanner, on a modern computer. Free and open source, for Windows, macOS and Linux.">
+<title>Pakon F135 / F135+ software for Windows 11, Mac and Linux | Repak Lab</title>
+<meta name="description" content="Free software that runs the Kodak Pakon F135 and F135+ on Windows 10 and 11, M1 to M4 Macs and Linux, with Pakon colour and dust removal. No XP virtual machine.">
+<link rel="canonical" href="https://repaklab.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Repak Lab">
+<meta property="og:title" content="Repak Lab: run your Pakon F135 on Windows 11, a Mac or Linux">
+<meta property="og:description" content="Free, open-source scanning software for the Kodak Pakon F135. No XP virtual machine needed.">
 <meta property="og:url" content="https://repaklab.app/">
+<meta property="og:image" content="https://repaklab.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Repak Lab's roll screen with a scanned frame, and the words: software for Kodak Pakon F-135 film scanners.">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17130f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://repaklab.app/#website",
+      "url": "https://repaklab.app/",
+      "name": "Repak Lab",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://repaklab.app/#app",
+      "name": "Repak Lab",
+      "description": "Free, open-source scanning software and driver for the Kodak Pakon F135 and F135 Plus film scanners, for Windows 10 and 11, macOS and Linux.",
+      "url": "https://repaklab.app/",
+      "image": "https://repaklab.app/assets/og.jpg",
+      "screenshot": "https://repaklab.app/assets/shots/roll.webp",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Film scanning",
+      "operatingSystem": "Windows 10, Windows 11, macOS 11 or newer, Linux",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "sameAs": ["https://github.com/repaklab/repaklab"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://repaklab.app/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Will my Pakon F135 work on Windows 11?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, and on Windows 10. Both 64-bit Intel/AMD and ARM PCs are fine. The installer puts the USB driver in place, and the scanner works on USB 2 or USB 3 ports." } },
+        { "@type": "Question", "name": "Does it work on an M1, M2, M3 or M4 Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's a native app for Apple silicon and Intel Macs running macOS 11 or newer. You don't install a driver or run Windows." } },
+        { "@type": "Question", "name": "Do I still need a Windows XP virtual machine?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Repak Lab talks to the scanner itself, so you can retire the XP laptop or the VirtualBox/Parallels setup and its USB pass-through." } },
+        { "@type": "Question", "name": "Is this a replacement for TLXClientDemo and PSI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It doesn't use any of Kodak's programs. It scans whole rolls, finds the frames, cleans up dust with the infrared pass and does the colour with Kodak's own colour data, so you don't need TLXClientDemo, PSI or the install CD." } },
+        { "@type": "Question", "name": "How is this different from the 64-bit Pakon drivers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Those drivers let Kodak's own software run on 64-bit Windows, so you still use TLXClientDemo or PSI. Repak Lab replaces the software as well, which is why it also runs on Macs and Linux." } },
+        { "@type": "Question", "name": "Can I save raw scans?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every roll is kept raw. The .fx35 file holds the scan exactly as the scanner sent it, and you can export 16-bit TIFFs from it whenever you like. It's the same idea as saving planar raw files from TLXClientDemo, but there's no separate converter: open the roll again and export." } },
+        { "@type": "Question", "name": "Can I adjust density and contrast like in TLX or PSI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows and tone curves are there as well, and you can export 16-bit TIFFs." } },
+        { "@type": "Question", "name": "Which Pakon scanners does it support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It was built and tested on an F135+ (F135 Plus). The plain F135 is the same family and should work, but nobody has tried one yet. The F235 and F335 are planned." } },
+        { "@type": "Question", "name": "Does it run on Linux or a Raspberry Pi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. There are Linux builds for ordinary 64-bit PCs and for 64-bit ARM, which covers the Raspberry Pi 4 and 5." } },
+        { "@type": "Question", "name": "Can it hurt my scanner?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The scanner is started up the same way the original software did it, and nothing on it is changed for good. Switch it off and it's back to how it was. The lamp and motor are always stopped at the end of a scan, even if you cancel." } },
+        { "@type": "Question", "name": "What does it cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nothing. It's open source (MIT or Apache-2.0) and the code is on GitHub, so anyone can check what it does, and it doesn't depend on one person or company sticking around." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -18,11 +89,12 @@
   <div class="wrap bar-inner">
     <a class="wordmark" href="#top">REPAK<span>LAB</span></a>
     <nav>
-      <a href="#tour">Tour</a>
+      <a class="wide" href="#tour">Tour</a>
       <a href="#features">Features</a>
-      <a href="#scanners">Scanners</a>
+      <a class="wide" href="#scanners">Scanners</a>
       <a href="#download">Download</a>
-      <a href="#faq">FAQ</a>
+      <a class="mid" href="#faq">FAQ</a>
+      <a href="https://github.com/repaklab/repaklab">GitHub</a>
     </nav>
   </div>
 </header>
@@ -31,11 +103,11 @@
 
   <section class="hero">
     <div class="wrap">
-      <p class="caption">Open source &middot; Windows &middot; macOS &middot; Linux</p>
-      <h1>Your Pakon scanner,<br>on a modern computer.</h1>
-      <p class="lede">Repak Lab is a free driver and scanning app for Kodak Pakon F-135 film scanners.
-        It doesn't need Windows&nbsp;XP, a virtual machine or any Kodak software. Plug in the scanner,
-        feed a roll and get frames back.</p>
+      <p class="caption">Free &middot; open source &middot; Windows, macOS, Linux</p>
+      <h1>Run your Pakon F135 on Windows&nbsp;11, a&nbsp;Mac or&nbsp;Linux</h1>
+      <p class="lede">Repak Lab is free software for the Kodak Pakon F135 and F135+. It drives the scanner
+        directly, so you can stop keeping an XP laptop or virtual machine around just to scan. Plug the scanner into
+        your PC or Mac, feed a roll, and you get finished frames with Pakon colour.</p>
       <div class="actions">
         <a class="btn primary" href="#download">Download</a>
         <a class="btn" href="#features">What it does</a>
@@ -46,31 +118,44 @@
       <!-- Six frames scanned on Pakon F-135s, set twice so the loop joins seamlessly. Hovering pauses the reel
            and shows each frame's credit; the footer carries the same credits for everyone else. -->
       <div class="strip">
-        <figure class="frame"><img src="assets/reel/wreck.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/fungi.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/lake.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/woods.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/cat.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/gardens.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/wreck.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/fungi.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/lake.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/woods.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/cat.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
-        <figure class="frame"><img src="assets/reel/gardens.jpg" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/wreck.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/fungi.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/lake.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/woods.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/cat.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/gardens.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/wreck.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14847769581" tabindex="-1">campingAA014</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/fungi.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14664147070" tabindex="-1">campingAA015</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/lake.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870713663" tabindex="-1">campingAA019</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/woods.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/8557354@N06/14870715183" tabindex="-1">campingAA011</a><br>by christisinger &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/cat.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/68474098@N07/21169269228" tabindex="-1">Lucky-the-wonder-cat</a><br>by rpavich &middot; CC BY 2.0<span>Scanned on a Pakon F-135 Plus, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
+        <figure class="frame"><img src="assets/reel/gardens.webp" width="480" height="320" decoding="async" alt=""><figcaption><a href="https://www.flickr.com/photos/20111657@N00/24245250331" tabindex="-1">Public gardens</a><br>by mcasagra &middot; CC BY-SA 2.0<span>Scanned on a Pakon F-135, not with Repak Lab. Our own scans coming soon.</span></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="tour" class="section">
+  <section id="why" class="section">
+    <div class="wrap narrow">
+      <p class="caption">Why it exists</p>
+      <h2>A great scanner stuck on Windows XP</h2>
+      <p>The Pakon F135 scans a whole roll in a few minutes and the colour is lovely, but Kodak's software only
+        ever ran on 32-bit Windows XP. So most owners keep an old ThinkPad alive, or put up with an XP virtual machine
+        and its USB pass-through, and an M1 Mac can't do even that. The 64-bit drivers people have made help on newer
+        Windows, but you're still running Kodak's TLXClientDemo or PSI.</p>
+      <p>Repak Lab replaces all of that. It controls the scanner directly and was tested on a real F135+. The colour
+        comes from Kodak's own colour data, and the infrared dust removal works the way Kodak's does.</p>
+    </div>
+  </section>
+
+  <section id="tour" class="section alt">
     <div class="wrap">
-      <p class="caption">See it</p>
-      <h2>A darkroom for your scanner</h2>
+      <p class="caption">Tour</p>
+      <h2>What it looks like</h2>
 
       <figure class="shot main">
         <img src="assets/shots/roll.webp" width="1440" height="900" loading="lazy"
              alt="Repak Lab's roll screen: a frame of a photographer crouching on a boardwalk, with the film reel below and adjustment sliders on the right.">
-        <figcaption>Every frame of the roll, found and colour-balanced automatically, with the film reel underneath.</figcaption>
+        <figcaption>A scanned roll. The frames are found and colour-balanced for you, and the film strip runs along the bottom.</figcaption>
       </figure>
 
       <div class="shots">
@@ -81,118 +166,122 @@
           <video src="assets/shots/scan.mp4" poster="assets/shots/scan.webp" width="1280" height="798"
                  autoplay muted loop playsinline preload="metadata"
                  aria-label="The scan screen during a scan: the film strip appears live, the film's DX code is read as Kodak Portra 160, and the finished roll opens."></video>
-          <figcaption><b>Watch it scan.</b> The strip appears as the film goes through, and the film stock is read from its edge code.
-            <span class="note-small">Simulated playback of a real roll's raw scan data, shown at about 10&times; real speed.</span></figcaption>
+          <figcaption>The strip shows up as the film goes through, and the film stock is read off the edge code.
+            <span class="note-small">Playback of a real roll's raw scan data at about 10&times; speed.</span></figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/shots/sheet.webp" width="1440" height="900" loading="lazy"
                alt="The contact sheet: rows of frames from the roll, with one selected.">
-          <figcaption><b>Contact sheet.</b> The whole roll at a glance: pick, reorder and leave out frames.</figcaption>
+          <figcaption>The contact sheet shows the whole roll. Pick frames, change their order or leave some out.</figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/shots/rotate.webp" width="1440" height="900" loading="lazy"
                alt="A portrait frame of a corrugated iron fence with a Beware Savage Dog sign, turned upright.">
-          <figcaption><b>Turn and adjust.</b> Rotate sideways shots, set frames by hand, and fine-tune the colour of one frame or the whole roll.</figcaption>
+          <figcaption>Turn portrait shots upright, move a frame box, or change the colour of one frame or the whole roll.</figcaption>
         </figure>
         <figure class="shot">
           <img src="assets/shots/export.webp" width="1440" height="900" loading="lazy"
                alt="The export dialog with JPEG and print-ready pages chosen, showing an A4 index sheet preview.">
-          <figcaption><b>Export &amp; print.</b> JPEG, TIFF or PNG, plus print-ready pages and index sheets.</figcaption>
+          <figcaption>Export JPEG, TIFF or PNG files, or pages ready to print, index sheets included.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section id="example" class="section alt">
+  <section id="example" class="section">
     <div class="wrap">
-      <p class="caption">Straight out of Repak Lab</p>
-      <h2>From the scanner, untouched</h2>
+      <p class="caption">Example</p>
+      <h2>A straight scan from an F135+</h2>
       <figure class="example">
         <a href="assets/shots/frame16-full.jpg">
           <img src="assets/shots/frame16.webp" width="1800" height="1200" loading="lazy"
                alt="A photographer in a cap and denim crouches on a winding concrete path through alpine scrub, aiming a film camera.">
         </a>
-        <figcaption>Kodak Portra 160 on a Pakon F-135 Plus, Base 16 (3000&nbsp;&times;&nbsp;2000), Pakon-style colour, no adjustments.
+        <figcaption>Kodak Portra 160, Base 16 (3000&nbsp;&times;&nbsp;2000), Pakon colour, no edits.
           <a href="assets/shots/frame16-full.jpg">Full-size JPEG</a></figcaption>
       </figure>
     </div>
   </section>
 
-  <section id="features" class="section">
+  <section id="features" class="section alt">
     <div class="wrap">
       <p class="caption">Features</p>
-      <h2>Everything from feed to finished files</h2>
+      <h2>What it does</h2>
 
       <div class="grid">
         <article class="card">
-          <h3>Runs on today's machines</h3>
-          <p>Windows 10/11, macOS and Linux. Install the app, plug in the scanner and start scanning. There's no separate driver to hunt down.</p>
+          <h3>Windows 11, Mac and Linux</h3>
+          <p>The Windows installer sets up the USB driver and a Mac needs nothing extra. On Linux you run one script so your account can use the scanner.</p>
         </article>
         <article class="card">
-          <h3>No Kodak software needed</h3>
-          <p>Everything the scanner needs comes with the app: no install disc, no old Windows PC. Your scanner itself is left exactly as it was.</p>
+          <h3>No Kodak software</h3>
+          <p>You don't need the install CD, PSI or TLX. The app loads the scanner's start-up code each time, like the original did, so the scanner itself is never modified.</p>
         </article>
         <article class="card">
-          <h3>Full-roll scanning</h3>
-          <p>Calibration, then Base&nbsp;16, Base&nbsp;8 and Base&nbsp;4 scans with the infrared channel. Feed a whole roll or a set of cut strips into one roll file.</p>
+          <h3>Whole rolls or cut strips</h3>
+          <p>Scan at Base 16, Base 8 or Base 4, with the infrared pass. Cut strips can be fed one after another into the same roll.</p>
         </article>
         <article class="card">
-          <h3>Dust &amp; scratch removal</h3>
-          <p>Dust and scratches are found with an infrared pass and cleaned up automatically on colour-negative film, as the original Pakon software did.</p>
+          <h3>Dust and scratch removal</h3>
+          <p>On colour negative film the infrared pass picks out dust and scratches and fills them in, using the same ICE method as Kodak's software.</p>
         </article>
         <article class="card">
-          <h3>Pakon-style colour</h3>
-          <p>Colour-negative rendering with roll-wide scene balance, the look Pakon scans are known for, plus brightness, contrast, colour, highlights and shadows, and a neutral picker.</p>
+          <h3>The Pakon look</h3>
+          <p>Colour uses Kodak's own colour data and the same roll-wide balance, which is where the Pakon look comes from. Density, contrast and colour work in Kodak's own steps, like the keys on a lab printer, and there are curves too.</p>
         </article>
         <article class="card">
-          <h3>DX codes &amp; frame numbers</h3>
-          <p>Reads the film's DX edge code to name the stock and number the frames, even when the roll was fed backwards.</p>
+          <h3>Grain, tone and toning</h3>
+          <p>There's optional noise reduction for grainy film, Kodak's automatic tone for backlit shots, and warm or sepia toning for black and white. You can also save default settings for each film stock.</p>
         </article>
         <article class="card">
-          <h3>Frame finding</h3>
-          <p>Finds frames automatically for full-frame, half-frame and panoramic formats. You can adjust any frame box by hand.</p>
+          <h3>DX codes and frame numbers</h3>
+          <p>It reads the DX code on the film edge, so it knows the film stock and numbers the frames as they're printed, even if the roll went in backwards.</p>
         </article>
         <article class="card">
-          <h3>The raw scan, kept</h3>
-          <p>Each roll is saved as one <code>.fx35</code> file with the untouched scan inside, so you can come back and re-edit it any time without rescanning the film.</p>
+          <h3>Half frame and XPan</h3>
+          <p>Half frame and panoramic rolls are framed automatically, so there's no redrawing every frame after the scan. If one's off, drag the box.</p>
         </article>
         <article class="card">
-          <h3>Export &amp; print</h3>
-          <p>JPEG, 16-bit TIFF or PNG with your own file-name patterns, optional automatic export of each roll, and print-ready pages: single prints, cut-mark grids and index sheets.</p>
+          <h3>Raw scans kept</h3>
+          <p>Each roll is one <code>.fx35</code> file with the raw scan inside. Come back to it next year and export again without rescanning.</p>
+        </article>
+        <article class="card">
+          <h3>Export and print</h3>
+          <p>JPEG, 16-bit TIFF or PNG, named however you like. It can also lay out prints and index sheets for a photo printer.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="scanners" class="section alt">
+  <section id="scanners" class="section">
     <div class="wrap">
       <p class="caption">Scanners</p>
-      <h2>What it works with</h2>
+      <h2>Which Pakon scanners work</h2>
 
       <table class="support">
         <thead><tr><th>Scanner</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Kodak Pakon F-135 Plus</td><td><span class="chip ok">Supported</span> Developed and tested on this model.</td></tr>
-          <tr><td>Kodak Pakon F-135</td><td><span class="chip plan">Planned</span> Same family; not yet tested.</td></tr>
-          <tr><td>Kodak Pakon F-235 / F-335</td><td><span class="chip plan">Planned</span> Same protocol family; no test hardware yet.</td></tr>
+          <tr><td>Kodak Pakon F135+ (F135 Plus)</td><td><span class="chip ok">Works</span> Built and tested on this one.</td></tr>
+          <tr><td>Kodak Pakon F135</td><td><span class="chip plan">Planned</span> Same family, not tested yet.</td></tr>
+          <tr><td>Kodak Pakon F235 / F335</td><td><span class="chip plan">Planned</span> Similar design, no test scanner yet.</td></tr>
         </tbody>
       </table>
 
-      <p class="note">Still to come: Pakon-style rendering for slide and black-and-white film (they scan now with a plain rendering), and noise reduction.</p>
+      <p class="note">Colour negative, slide and black-and-white film all scan. Slides use Kodak's slide colour, which hasn't been tried on real slides yet. Black and white comes out as a plain grey scan, with optional toning.</p>
     </div>
   </section>
 
-  <section id="download" class="section">
+  <section id="download" class="section alt">
     <div class="wrap">
       <p class="caption">Download</p>
-      <h2>Builds are coming soon</h2>
-      <p class="lede small">The first public release is being prepared. Downloads will appear here.</p>
+      <h2>Download</h2>
+      <p class="lede small">The first release is nearly ready. The download links will go here.</p>
 
       <div class="grid three">
         <div class="card dl">
           <h3>Windows</h3><p>Windows 10 / 11, x64 and ARM</p>
           <span class="btn disabled">Coming soon</span>
-          <p class="note">The installer also sets up the scanner's USB driver, so there's nothing else to install.</p>
+          <p class="note">The installer sets up the scanner's USB driver too, so there's nothing else to install.</p>
           <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <code>SHA256SUMS.txt</code> on the release page.</p>
         </div>
         <div class="card dl">
@@ -210,26 +299,54 @@
     </div>
   </section>
 
-  <section id="faq" class="section alt">
+  <section id="faq" class="section">
     <div class="wrap narrow">
       <p class="caption">FAQ</p>
       <h2>Questions</h2>
 
       <details>
-        <summary>Do I need the original Kodak / Pakon software?</summary>
-        <p>No. Repak Lab includes everything it needs to run the scanner and process your film. You don't need the original install disc or a Windows XP machine.</p>
+        <summary>Will my Pakon F135 work on Windows 11?</summary>
+        <p>Yes, and on Windows 10. Both 64-bit Intel/AMD and ARM PCs are fine. The installer puts the USB driver in place, and the scanner works on USB 2 or USB 3 ports.</p>
       </details>
       <details>
-        <summary>Is it safe for my scanner?</summary>
-        <p>Yes. Repak Lab starts the scanner up the same way the original software did, and nothing on the scanner is changed permanently: switch it off and it's exactly as it was. Every scan turns the lamp off and stops the motor when it ends, even if you stop it early.</p>
+        <summary>Does it work on an M1, M2, M3 or M4 Mac?</summary>
+        <p>Yes. It's a native app for Apple silicon and Intel Macs running macOS 11 or newer. You don't install a driver or run Windows.</p>
       </details>
       <details>
-        <summary>What do I get out of a scan?</summary>
-        <p>A roll file (<code>.fx35</code>) with the untouched raw scan, plus the frames you export from it: JPEG, 16-bit TIFF or PNG, and print-ready pages if you want them.</p>
+        <summary>Do I still need a Windows XP virtual machine?</summary>
+        <p>No. Repak Lab talks to the scanner itself, so you can retire the XP laptop or the VirtualBox/Parallels setup and its USB pass-through.</p>
       </details>
       <details>
-        <summary>Is it really free?</summary>
-        <p>Yes. Repak Lab is open source under the MIT or Apache-2.0 licence, whichever you prefer.</p>
+        <summary>Is this a replacement for TLXClientDemo and PSI?</summary>
+        <p>Yes. It doesn't use any of Kodak's programs. It scans whole rolls, finds the frames, cleans up dust with the infrared pass and does the colour with Kodak's own colour data, so you don't need TLXClientDemo, PSI or the install CD.</p>
+      </details>
+      <details>
+        <summary>How is this different from the 64-bit Pakon drivers?</summary>
+        <p>Those drivers let Kodak's own software run on 64-bit Windows, so you still use TLXClientDemo or PSI. Repak Lab replaces the software as well, which is why it also runs on Macs and Linux.</p>
+      </details>
+      <details>
+        <summary>Can I save raw scans?</summary>
+        <p>Every roll is kept raw. The <code>.fx35</code> file holds the scan exactly as the scanner sent it, and you can export 16-bit TIFFs from it whenever you like. It's the same idea as saving planar raw files from TLXClientDemo, but there's no separate converter: open the roll again and export.</p>
+      </details>
+      <details>
+        <summary>Can I adjust density and contrast like in TLX or PSI?</summary>
+        <p>Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows and tone curves are there as well, and you can export 16-bit TIFFs.</p>
+      </details>
+      <details>
+        <summary>Which Pakon scanners does it support?</summary>
+        <p>It was built and tested on an F135+ (F135 Plus). The plain F135 is the same family and should work, but nobody has tried one yet. The F235 and F335 are planned.</p>
+      </details>
+      <details>
+        <summary>Does it run on Linux or a Raspberry Pi?</summary>
+        <p>Yes. There are Linux builds for ordinary 64-bit PCs and for 64-bit ARM, which covers the Raspberry Pi 4 and 5.</p>
+      </details>
+      <details>
+        <summary>Can it hurt my scanner?</summary>
+        <p>No. The scanner is started up the same way the original software did it, and nothing on it is changed for good. Switch it off and it's back to how it was. The lamp and motor are always stopped at the end of a scan, even if you cancel.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Nothing. It's open source (MIT or Apache-2.0) and the code is on <a href="https://github.com/repaklab/repaklab">GitHub</a>, so anyone can check what it does, and it doesn't depend on one person or company sticking around.</p>
       </details>
     </div>
   </section>
@@ -238,7 +355,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p><span class="wordmark small">REPAK<span>LAB</span></span> &middot; Open source under MIT OR Apache-2.0.</p>
+    <p><span class="wordmark small">REPAK<span>LAB</span></span> &middot; Open source, MIT or Apache-2.0 &middot; <a href="https://github.com/repaklab/repaklab">Source code on GitHub</a></p>
     <p class="fine">Repak Lab is an independent project, not affiliated with or endorsed by Eastman Kodak Company.
       Kodak and Pakon are trademarks of their respective owners and are used here only to name the scanners this software works with.
       Set in IBM Plex (SIL Open Font License).</p>

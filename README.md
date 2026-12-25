@@ -2,12 +2,13 @@
 
 The public website for Repak Lab: plain static HTML and CSS with no build step, served by GitHub Pages from the `main` branch root.
 
-- `index.html`: the single page (features, scanners, download, FAQ).
+- `index.html`: the single page (why, tour, features, scanners, download, FAQ). The JSON-LD in its head repeats the FAQ word for word: change both together.
+- `404.html`, `robots.txt`, `sitemap.xml` (bump `lastmod` when the page changes).
 - `assets/site.css`: the app's "Darkroom" look; the colours are the app's theme tokens.
-- `assets/fonts/`: IBM Plex Sans and Mono (SIL Open Font License, `OFL.txt`).
-- `assets/reel/`: the hero film strip's photos, Pakon F-135 scans from Flickr under CC BY-SA 2.0 / CC BY 2.0. The credits are in the page footer; keep them in step when swapping photos.
+- `assets/fonts/`: IBM Plex Sans and Mono as Latin-subset WOFF2 (`pyftsubset --flavor=woff2`; SIL Open Font License, `OFL.txt`).
+- `assets/reel/`: the hero film strip's photos, 480 x 320 WebP, Pakon F-135 scans from Flickr under CC BY-SA 2.0 / CC BY 2.0. The credits are in the page footer; keep them in step when swapping photos.
+- `assets/og.jpg`: the 1200 x 630 link preview; `favicon-48.png`, `apple-touch-icon.png` from the app icon.
 - `CNAME`: the custom domain for GitHub Pages.
-
 Preview locally: `python -m http.server 8000` in this folder, then open http://localhost:8000.
 
 ## Domain
