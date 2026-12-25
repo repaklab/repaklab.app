@@ -63,6 +63,8 @@ code { font: 0.9em var(--mono); color: var(--text-label); }
 nav { display: flex; gap: 24px; }
 nav a { font: 500 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); }
 nav a:hover { color: var(--text); }
+nav a.gh { display: inline-flex; align-items: center; gap: 6px; }
+nav a.gh svg { flex: none; }
 
 /* ---- type ---- */
 .caption { font: 500 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--caption); margin: 0 0 12px; }
