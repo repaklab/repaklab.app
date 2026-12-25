@@ -57,8 +57,8 @@
       "isAccessibleForFree": true,
       "license": "https://opensource.org/licenses/MIT",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "softwareVersion": "0.1.0",
-      "downloadUrl": "https://github.com/repaklab/repaklab/releases/tag/v0.1.0",
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://github.com/repaklab/repaklab/releases/tag/v0.2.0",
       "sameAs": ["https://github.com/repaklab/repaklab"]
     },
     {
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "Can I save raw scans?",
           "acceptedAnswer": { "@type": "Answer", "text": "Every roll is kept raw. The .fx35 file holds the scan exactly as the scanner sent it, and you can export 16-bit TIFFs from it whenever you like. It's the same idea as saving planar raw files from TLXClientDemo, but there's no separate converter: open the roll again and export." } },
         { "@type": "Question", "name": "Can I adjust density and contrast like in TLX or PSI?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows and tone curves are there as well, and you can export 16-bit TIFFs." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows, Levels and tone curves are there as well, and you can export 16-bit TIFFs." } },
         { "@type": "Question", "name": "Which Pakon scanners does it support?",
           "acceptedAnswer": { "@type": "Answer", "text": "It was built and tested on an F135+ (F135 Plus). The plain F135 is the same family and should work, but nobody has tried one yet. The F235 and F335 are planned." } },
         { "@type": "Question", "name": "Does it run on Linux or a Raspberry Pi?",
@@ -237,7 +237,7 @@
         </article>
         <article class="card">
           <h3>The Pakon look</h3>
-          <p>Colour uses Kodak's own colour data and the same roll-wide balance, which is where the Pakon look comes from. Density, contrast and colour work in Kodak's own steps, like the keys on a lab printer, and there are curves too.</p>
+          <p>Colour uses Kodak's own colour data and the same roll-wide balance, which is where the Pakon look comes from. Density, contrast and colour work in Kodak's own steps, like the keys on a lab printer, and there are curves and Levels too.</p>
         </article>
         <article class="card">
           <h3>Grain, tone and toning</h3>
@@ -285,27 +285,27 @@
     <div class="wrap">
       <p class="caption">Download</p>
       <h2>Download</h2>
-      <p class="lede small">Version 0.1.0, the first release, tested with an F135+.
-        <a href="https://github.com/repaklab/repaklab/releases/tag/v0.1.0">Release notes and checksums</a></p>
+      <p class="lede small">Version 0.2.0, tested with an F135+. New: a Levels panel.
+        <a href="https://github.com/repaklab/repaklab/releases/tag/v0.2.0">Release notes and checksums</a></p>
 
       <div class="grid three">
         <div class="card dl">
           <h3>Windows</h3><p>Windows 10 / 11, x64 and ARM</p>
-          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-Setup.exe">Download installer</a>
+          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.2.0/RepakLab-Setup.exe">Download installer</a>
           <p class="note">The installer sets up the scanner's USB driver too, so there's nothing else to install.</p>
-          <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <a href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
+          <p class="note"><b>About the warning.</b> The first time you run the installer, Windows will say &ldquo;Windows protected your PC&rdquo;. Repak Lab is free software, and we don't pay Microsoft a yearly fee just to make that box go away. Click <b>More info</b>, then <b>Run anyway</b>. To check the file really is ours, compare it with <a href="https://github.com/repaklab/repaklab/releases/download/v0.2.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>.</p>
         </div>
         <div class="card dl">
           <h3>macOS</h3><p>macOS 11 or newer, Apple silicon &amp; Intel</p>
-          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-macOS.dmg">Download .dmg</a>
+          <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.2.0/RepakLab-macOS.dmg">Download .dmg</a>
           <p class="note">Open the .dmg and drag Repak Lab to Applications. No driver needed.</p>
           <p class="note"><b>About the warning.</b> We don't pay Apple's yearly developer fee either, so the first time you open the app macOS says it can't verify it. Click <b>Done</b>, open <b>System Settings &rsaquo; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. You only need to do this once.</p>
         </div>
         <div class="card dl">
           <h3>Linux</h3><p>x86-64, and ARM64 for Raspberry Pi 4 / 5</p>
           <div class="btn-row">
-            <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-linux-x86_64.tar.gz">x86-64</a>
-            <a class="btn" href="https://github.com/repaklab/repaklab/releases/download/v0.1.0/RepakLab-linux-aarch64.tar.gz">ARM64</a>
+            <a class="btn primary" href="https://github.com/repaklab/repaklab/releases/download/v0.2.0/RepakLab-linux-x86_64.tar.gz">x86-64</a>
+            <a class="btn" href="https://github.com/repaklab/repaklab/releases/download/v0.2.0/RepakLab-linux-aarch64.tar.gz">ARM64</a>
           </div>
           <p class="note">A portable folder: unpack it anywhere. Run <code>sudo ./install-udev.sh</code> once so your account can reach the scanner, then start <code>./repak-lab</code>.</p>
           <p class="note"><b>About the sudo.</b> If running a script as root makes you uneasy, good instinct. It's under 30 lines and only copies one udev rule for Pakon scanners into <code>/etc/udev/rules.d</code>, then reloads udev. Read the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/install-udev.sh">script</a> and the <a href="https://github.com/repaklab/repaklab/blob/main/packaging/linux/70-repak-lab.rules">rule</a> on GitHub first if you like, or copy the rule in by hand. <code>sudo ./install-udev.sh --remove</code> takes it out again.</p>
@@ -345,7 +345,7 @@
       </details>
       <details>
         <summary>Can I adjust density and contrast like in TLX or PSI?</summary>
-        <p>Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows and tone curves are there as well, and you can export 16-bit TIFFs.</p>
+        <p>Yes. The Brightness (density), Contrast and colour sliders use Kodak's own steps and formulas, and they're applied where Kodak applies them, before the final colour conversion. So turning density down brings back highlights that would otherwise blow out. Highlights, shadows, Levels and tone curves are there as well, and you can export 16-bit TIFFs.</p>
       </details>
       <details>
         <summary>Which Pakon scanners does it support?</summary>
